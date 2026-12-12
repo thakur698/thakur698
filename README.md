@@ -79,6 +79,8 @@ Continuous integration · Cross-platform builds
 
 <p align="center"><em>Code. Create. Innovate.</em></p>
 
-## Flappy Bird Game
+## Sky Courier
 
-A Flutter arcade game where you tap to keep a bird in the air and dodge obstacles.
+[**Play Sky Courier**](https://thakur698.github.io/thakur698/)
+
+Collect parcels and dodge storm clouds. Tap, click, or press **Space** to climb.
