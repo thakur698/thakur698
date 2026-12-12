@@ -78,3 +78,7 @@ Continuous integration · Cross-platform builds
 [GitHub](https://github.com/thakur698) · [Portfolio](https://portfolio-website-orcin-theta-61.vercel.app)
 
 <p align="center"><em>Code. Create. Innovate.</em></p>
+
+## Flappy Bird Game
+
+A Flutter arcade game where you tap to keep a bird in the air and dodge obstacles.
