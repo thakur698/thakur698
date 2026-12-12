@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="https://avatars.githubusercontent.com/u/147701151?v=4&amp;s=360" width="180" height="180" alt="Abhi Thakur">
-</p>
-
 <h1 align="center">Abhi Thakur</h1>
 
 <p align="center"><strong>Flutter &amp; Web Developer</strong></p>
@@ -20,19 +16,19 @@
 
 <img src="https://skillicons.dev/icons?i=flutter,dart,androidstudio,cpp" alt="">
 
-Flutter, Dart, Android Studio, C++, Provider, REST APIs
+Flutter, Dart, Android Studio, C++, Provider, Hive, Flame, Forge2D, audioplayers, Flutter Test
 
 ### Web development
 
-<img src="https://skillicons.dev/icons?i=html,css,js,ts,react,vite" alt="">
+<img src="https://skillicons.dev/icons?i=html,css,js,ts,react,vite,tailwind" alt="">
 
-HTML, CSS, JavaScript, TypeScript, React, Vite
+HTML, CSS, JavaScript, TypeScript, React, Vite, Tailwind CSS
 
 ### Backend and hosting
 
-<img src="https://skillicons.dev/icons?i=firebase,vercel" alt="">
+<img src="https://skillicons.dev/icons?i=nodejs,firebase,vercel" alt="">
 
-Firebase, Cloud Firestore, Firebase Hosting, Vercel
+Node.js, Express, REST APIs, Firebase, Cloud Firestore, Cloud Functions for Firebase, Cloud Storage for Firebase, Firebase Admin SDK, Firebase Hosting, Vercel, GitHub Pages
 
 ### UI, motion, and design
 
@@ -42,13 +38,13 @@ GSAP, Framer Motion, Rive, Lottie, Lenis, Lucide
 
 <img src="https://skillicons.dev/icons?i=python" alt="">
 
-Python and Jupyter Notebook
+Python, Jupyter Notebook, pandas, NumPy, Matplotlib, Seaborn, Microsoft Excel
 
 ### Developer tools
 
 <img src="https://skillicons.dev/icons?i=git,github,vscode" alt="">
 
-Git, GitHub, Visual Studio Code, npm, Oxlint
+Git, GitHub, Visual Studio Code, npm, npm workspaces, ESLint, Oxlint
 
 ## Featured Projects
 
