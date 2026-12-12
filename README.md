@@ -24,11 +24,11 @@ Flutter, Dart, Android Studio, C++, Provider, Hive, Flame, Forge2D, audioplayers
 
 HTML, CSS, JavaScript, TypeScript, React, Vite, Tailwind CSS
 
-### Backend and hosting
+### Backend, cloud, and hosting
 
-<img src="https://skillicons.dev/icons?i=nodejs,firebase,vercel" alt="">
+<img src="https://skillicons.dev/icons?i=nodejs,firebase,aws,cloudflare,vercel" alt="">
 
-Node.js, Express, REST APIs, Firebase, Cloud Firestore, Cloud Functions for Firebase, Cloud Storage for Firebase, Firebase Admin SDK, Firebase Hosting, Vercel, GitHub Pages
+Node.js, Express, REST APIs, Firebase, Cloud Firestore, Cloud Functions for Firebase, Cloud Storage for Firebase, Firebase Admin SDK, Firebase Hosting, AWS, Cloudflare, Vercel, GitHub Pages
 
 ### UI, motion, and design
 
