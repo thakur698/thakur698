@@ -6,9 +6,11 @@
 
 ## About Me
 
-- I build Flutter apps for mobile and work with React and Firebase on the web.
-- I enjoy designing interfaces, adding motion, and prototyping indie games.
-- I use Python and Jupyter notebooks to explore and visualize data.
+I build cross-platform Flutter apps and React web applications, taking features from interface design through backend integration, testing, and deployment. I focus on keeping UI components reusable and making state and data flows easy to understand as features grow.
+
+- **Mobile** — Build Flutter apps with structured state management, local persistence, API integration, and automated tests.
+- **Web** — Build responsive interfaces with React and TypeScript, with attention to accessibility, design systems, and motion.
+- **Backend and delivery** — Build REST APIs with Node.js and Express, integrate Firebase services, and automate builds with GitHub Actions.
 
 ## Tech Stack
 
