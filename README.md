@@ -50,6 +50,14 @@ FFmpeg, FFprobe, Faster Whisper, Deno, PowerShell, Bash
 
 Git, GitHub, GitHub Actions, Visual Studio Code, npm, npm workspaces, Gradle, CMake, ESLint, Oxlint, Flutter Lints
 
+## Technical Focus
+
+- **Mobile and games** — state management, local persistence, cross-platform builds, 2D physics, and sensor input
+- **Web and UI** — responsive layouts, component-based UI, design systems, web accessibility, motion design, and visual QA
+- **Backend and deployment** — serverless functions, REST API integration, Firestore security rules and indexes, local emulation, and CI builds
+- **Data analysis** — exploratory data analysis, data wrangling, statistical visualization, and spreadsheet analysis
+- **Media processing** — speech-to-text, word-level timestamps, automated captions, and vertical video rendering
+
 ## Featured Projects
 
 - [Universal UI Skills](https://github.com/thakur698/universal-ui-skills) — UI development skills covering design systems, motion, responsiveness, accessibility, and visual QA.
