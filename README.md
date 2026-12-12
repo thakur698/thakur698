@@ -18,6 +18,8 @@
 
 Flutter, Dart, Android Studio, C++, Provider, Hive, Flame, Forge2D, Unity, Blender, audioplayers, WebView for Flutter, Shared Preferences, Cached Network Image, Flutter Test
 
+State management · Local persistence · 2D physics · Sensor input
+
 ### Web development
 
 <img src="https://skillicons.dev/icons?i=html,css,js,ts,react,vite,tailwind" alt="">
@@ -30,9 +32,13 @@ HTML, CSS, JavaScript, TypeScript, React, Vite, Tailwind CSS
 
 Node.js, Express, REST APIs, Firebase, Cloud Firestore, Cloud Functions for Firebase, Cloud Storage for Firebase, Firebase Admin SDK, Firebase Emulator Suite, Firebase Hosting, AWS, Cloudflare, Vercel, GitHub Pages
 
+Serverless functions · Firestore security rules · Firestore indexing
+
 ### UI, motion, and design
 
 GSAP, Framer Motion, Rive, Lottie, Lenis, Lucide
+
+Responsive design · Design systems · Web accessibility · Visual QA
 
 ### Data analysis
 
@@ -40,9 +46,13 @@ GSAP, Framer Motion, Rive, Lottie, Lenis, Lucide
 
 Python, Jupyter Notebook, pandas, NumPy, Matplotlib, Seaborn, Microsoft Excel
 
+Exploratory data analysis · Data wrangling · Data visualization
+
 ### Media and automation
 
 FFmpeg, FFprobe, Faster Whisper, Deno, PowerShell, Bash
+
+Speech-to-text · Word-level timestamps · Automated captions · Vertical video rendering
 
 ### Build, testing, and developer tools
 
@@ -50,13 +60,7 @@ FFmpeg, FFprobe, Faster Whisper, Deno, PowerShell, Bash
 
 Git, GitHub, GitHub Actions, Visual Studio Code, npm, npm workspaces, Gradle, CMake, ESLint, Oxlint, Flutter Lints
 
-## Technical Focus
-
-- **Mobile and games** — state management, local persistence, cross-platform builds, 2D physics, and sensor input
-- **Web and UI** — responsive layouts, component-based UI, design systems, web accessibility, motion design, and visual QA
-- **Backend and deployment** — serverless functions, REST API integration, Firestore security rules and indexes, local emulation, and CI builds
-- **Data analysis** — exploratory data analysis, data wrangling, statistical visualization, and spreadsheet analysis
-- **Media processing** — speech-to-text, word-level timestamps, automated captions, and vertical video rendering
+Continuous integration · Cross-platform builds
 
 ## Featured Projects
 
