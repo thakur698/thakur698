@@ -14,9 +14,9 @@
 
 ### Mobile and game development
 
-<img src="https://skillicons.dev/icons?i=flutter,dart,androidstudio,cpp" alt="">
+<img src="https://skillicons.dev/icons?i=flutter,dart,androidstudio,cpp,unity,blender" alt="">
 
-Flutter, Dart, Android Studio, C++, Provider, Hive, Flame, Forge2D, audioplayers, Flutter Test
+Flutter, Dart, Android Studio, C++, Provider, Hive, Flame, Forge2D, Unity, Blender, audioplayers, Flutter Test
 
 ### Web development
 
