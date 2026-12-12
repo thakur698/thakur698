@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102338">
+  <title>Sky Courier by Abhi Thakur</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 20px; background: #0b1828; color: #eef6ff; font: 16px system-ui, sans-serif; }
+    main { width: min(100%, 760px); }
+    header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 18px; margin-bottom: 12px; }
+    h1 { margin: 0; font-size: clamp(1.7rem, 6vw, 2.7rem); letter-spacing: -.045em; }
+    a { color: #a8d4ff; text-underline-offset: .22em; }
+    .stage { position: relative; overflow: hidden; border: 1px solid #537292; border-radius: 18px; background: #102338; }
+    canvas { display: block; width: 100%; aspect-ratio: 16 / 10; touch-action: none; }
+    .overlay { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; padding: 16px; text-align: center; background: #0b1828c9; }
+    .overlay[hidden] { display: none; }
+    .overlay p { margin: 0 0 14px; }
+    button { border: 0; border-radius: 999px; padding: 12px 24px; color: #11263b; background: #ffd37d; font: inherit; font-weight: 750; cursor: pointer; }
+    :focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 12px; color: #c2d5e8; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Sky Courier</h1>
+      <a href="https://github.com/thakur698">Abhi Thakur on GitHub</a>
+    </header>
+    <div class="stage">
+      <canvas width="768" height="480" aria-label="Sky Courier game field"></canvas>
+      <div class="overlay" id="overlay">
+        <p id="message" aria-live="polite">Collect parcels and dodge storm clouds.</p>
+        <button id="start" type="button">Take off</button>
+      </div>
+    </div>
+    <footer>
+      <span>Tap, click, or press Space to climb.</span>
+      <span>Parcels <strong id="score">0</strong> · Best <strong id="best">0</strong></span>
+    </footer>
+  </main>
+  <script>
+    const canvas = document.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    const overlay = document.querySelector('#overlay');
+    const message = document.querySelector('#message');
+    const start = document.querySelector('#start');
+    const scoreLabel = document.querySelector('#score');
+    const bestLabel = document.querySelector('#best');
+    const { width, height } = canvas;
+    const courierX = 150;
+    const radius = 14;
+    const storageKey = 'sky-courier-best';
+    const sky = ctx.createLinearGradient(0, 0, 0, height);
+    sky.addColorStop(0, '#132d52');
+    sky.addColorStop(1, '#6896b4');
+
+    let best = 0;
+    try { best = Number(localStorage.getItem(storageKey)) || 0; } catch {}
+    bestLabel.textContent = best;
+
+    let flying = false;
+    let y = height / 2;
+    let velocity = 0;
+    let distance = 0;
+    let score = 0;
+    let spawnIn = 0;
+    let objects = [];
+
+    function climb() {
+      if (!flying) {
+        y = height / 2;
+        distance = score = 0;
+        spawnIn = 0.45;
+        objects = [];
+        scoreLabel.textContent = score;
+        overlay.hidden = true;
+        flying = true;
+      }
+      velocity = -265;
+    }
+
+    function finish() {
+      flying = false;
+      if (score > best) {
+        best = score;
+        bestLabel.textContent = best;
+        try { localStorage.setItem(storageKey, best); } catch {}
+      }
+      message.textContent = `Flight ended. Parcels collected: ${score}.`;
+      start.textContent = 'Fly again';
+      overlay.hidden = false;
+      start.focus({ preventScroll: true });
+    }
+
+    function update(dt) {
+      const speed = Math.min(335, 205 + distance * 0.01);
+      distance += speed * dt;
+      velocity += 720 * dt;
+      y += velocity * dt;
+      if (y < radius || y > height - radius) {
+        finish();
+        return;
+      }
+
+      spawnIn -= dt;
+      if (spawnIn <= 0) {
+        const parcelY = 122 + Math.random() * 227;
+        const offset = parcelY < height / 2 ? 103 : -103;
+        objects.push({ kind: 'parcel', x: width + 24, y: parcelY, radius: 20 });
+        objects.push({ kind: 'storm', x: width + 45, y: parcelY + offset, radius: 37 });
+        spawnIn = 1.24;
+      }
+
+      for (const object of objects) {
+        object.x -= speed * dt;
+        if (object.collected || Math.hypot(object.x - courierX, object.y - y) >= object.radius + radius) continue;
+        if (object.kind === 'storm') {
+          finish();
+          return;
+        }
+        object.collected = true;
+        score += 1;
+        scoreLabel.textContent = score;
+      }
+      objects = objects.filter(object => !object.collected && object.x > -70);
+    }
+
+    function circle(x, y, size, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(x, y, size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function draw() {
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, width, height);
+      circle(619, 99, 46, '#f6dca4');
+      for (let index = 0; index < 6; index += 1) {
+        const drift = (distance * 0.22 + index * 173) % (width + 170);
+        const x = width + 80 - drift;
+        const ridge = 384 + Math.sin(index * 3) * 35;
+        ctx.fillStyle = index % 2 ? '#365779' : '#446989';
+        ctx.beginPath();
+        ctx.moveTo(x - 105, height);
+        ctx.lineTo(x, ridge);
+        ctx.lineTo(x + 128, height);
+        ctx.fill();
+      }
+      for (const object of objects) {
+        const { x, y } = object;
+        if (object.kind === 'parcel') {
+          circle(x, y, 21, '#ffce7638');
+          ctx.fillStyle = '#ffd37d';
+          ctx.fillRect(x - 12, y - 10, 24, 20);
+          ctx.fillStyle = '#87552f';
+          ctx.fillRect(x - 3, y - 10, 6, 9);
+        } else {
+          circle(x - 21, y + 3, 20, '#303954');
+          circle(x + 19, y + 2, 23, '#303954');
+          circle(x, y - 5, 30, '#394562');
+          ctx.fillStyle = '#93ddff';
+          ctx.font = 'bold 28px system-ui';
+          ctx.textAlign = 'center';
+          ctx.fillText('ϟ', x, y + 10);
+        }
+      }
+
+      ctx.save();
+      ctx.translate(courierX, y);
+      ctx.rotate(Math.max(-0.35, Math.min(0.5, velocity / 570)));
+      ctx.fillStyle = '#ff876b';
+      ctx.beginPath();
+      ctx.moveTo(23, -2);
+      ctx.lineTo(-23, -13);
+      ctx.lineTo(-12, 1);
+      ctx.lineTo(-20, 14);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#ffd2a0';
+      ctx.beginPath();
+      ctx.moveTo(23, -2);
+      ctx.lineTo(-12, 1);
+      ctx.lineTo(-4, 7);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    let previousTime = 0;
+    function frame(now) {
+      const dt = Math.min((now - previousTime) / 1000, 0.034);
+      previousTime = now;
+      if (flying) update(dt);
+      draw();
+      requestAnimationFrame(frame);
+    }
+
+    start.addEventListener('click', climb);
+    canvas.addEventListener('pointerdown', event => {
+      if (event.button === 0) climb();
+    });
+    window.addEventListener('keydown', event => {
+      if (!['Space', 'ArrowUp'].includes(event.code) || event.target.closest('a')) return;
+      event.preventDefault();
+      if (!event.repeat) climb();
+    });
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>
