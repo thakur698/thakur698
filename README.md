@@ -16,7 +16,7 @@
 
 <img src="https://skillicons.dev/icons?i=flutter,dart,androidstudio,cpp,unity,blender" alt="">
 
-Flutter, Dart, Android Studio, C++, Provider, Hive, Flame, Forge2D, Unity, Blender, audioplayers, Flutter Test
+Flutter, Dart, Android Studio, C++, Provider, Hive, Flame, Forge2D, Unity, Blender, audioplayers, WebView for Flutter, Shared Preferences, Cached Network Image, Flutter Test
 
 ### Web development
 
@@ -28,7 +28,7 @@ HTML, CSS, JavaScript, TypeScript, React, Vite, Tailwind CSS
 
 <img src="https://skillicons.dev/icons?i=nodejs,firebase,aws,cloudflare,vercel" alt="">
 
-Node.js, Express, REST APIs, Firebase, Cloud Firestore, Cloud Functions for Firebase, Cloud Storage for Firebase, Firebase Admin SDK, Firebase Hosting, AWS, Cloudflare, Vercel, GitHub Pages
+Node.js, Express, REST APIs, Firebase, Cloud Firestore, Cloud Functions for Firebase, Cloud Storage for Firebase, Firebase Admin SDK, Firebase Emulator Suite, Firebase Hosting, AWS, Cloudflare, Vercel, GitHub Pages
 
 ### UI, motion, and design
 
@@ -40,11 +40,15 @@ GSAP, Framer Motion, Rive, Lottie, Lenis, Lucide
 
 Python, Jupyter Notebook, pandas, NumPy, Matplotlib, Seaborn, Microsoft Excel
 
-### Developer tools
+### Media and automation
+
+FFmpeg, FFprobe, Faster Whisper, Deno, PowerShell, Bash
+
+### Build, testing, and developer tools
 
 <img src="https://skillicons.dev/icons?i=git,github,vscode" alt="">
 
-Git, GitHub, Visual Studio Code, npm, npm workspaces, ESLint, Oxlint
+Git, GitHub, GitHub Actions, Visual Studio Code, npm, npm workspaces, Gradle, CMake, ESLint, Oxlint, Flutter Lints
 
 ## Featured Projects
 
